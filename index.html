@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Society Bistro Beirut - Premium Lebanese Fine Dining. Explore our extensive menu of authentic mezze, mains, seafood, traditional desserts, and curated beverages.">
+    <title>Society Bistro Beirut | Luxury Lebanese Fine Dining</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Brand Identity & Variables --- */
+        :root {
+            --bg-primary: #0b0c10;
+            --bg-secondary: #1f2833;
+            --bg-card: #151a21;
+            --accent-gold: #c5a059;
+            --accent-gold-glow: #e5c07b;
+            --text-light: #f4f6f9;
+            --text-muted: #8e9aa8;
+            --font-luxury: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            --border-gold: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        /* --- Global Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
+        /* --- Typography Layouts --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-luxury);
+            letter-spacing: 2px;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 50%, #8a6f37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Architectural Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(11, 12, 16, 0.95), rgba(11, 12, 16, 0.8));
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .brand-logo .main-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 4px;
+        }
+
+        .brand-logo .sub-title {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        nav .nav-links a:hover::after,
+        nav .nav-links a.active::after {
+            width: 100%;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent-gold-glow);
+        }
+
+        .cta-btn {
+            background: transparent;
+            border: var(--border-gold);
+            color: var(--accent-gold);
+            padding: 0.7rem 1.6rem;
+            font-family: var(--font-luxury);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        /* --- Hero Presentation --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.75), rgba(11, 12, 16, 0.95)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 20px solid transparent;
+            border-image: linear-gradient(to bottom right, var(--accent-gold), transparent, transparent, var(--accent-gold)) 20;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            letter-spacing: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Main Menu System Section --- */
+        .menu-system-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search and Dynamic Controls */
+        .menu-controls {
+            background-color: var(--bg-card);
+            border: var(--border-gold);
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.1rem 1.5rem;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+        }
+
+        /* Navigation Categories Grid tabs */
+        .category-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            padding: 1.2rem 0.5rem;
+            font-family: var(--font-luxury);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+            border-radius: 2px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-light);
+            background: rgba(197, 160, 89, 0.05);
+            border-color: rgba(197, 160, 89, 0.5);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border-color: var(--accent-gold);
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        /* --- Menu Content Engine --- */
+        .menu-display-container {
+            min-height: 400px;
+        }
+
+        .menu-category-pool {
+            display: none;
+            animation: fadeIn 0.6s forwards ease;
+        }
+
+        .menu-category-pool.active-pool {
+            display: block;
+        }
+
+        .category-pool-title {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent-gold);
+            padding: 1.8rem;
+            border-radius: 0 4px 4px 0;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            background: #1a222b;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .dish-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .dish-price {
+            font-family: var(--font-luxury);
+            font-size: 1.3rem;
+            color: var(--accent-gold-glow);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dish-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-family: var(--font-luxury);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        /* --- Footer Context --- */
+        footer {
+            background-color: #060709;
+            border-top: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            letter-spacing: 1px;
+        }
+
+        /* --- Keyframe Mechanics --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Architecture --- */
+        @media (max-width: 1200px) {
+            .category-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--bg-primary);
+                flex-direction: column;
+                padding-top: 3rem;
+                gap: 2.5rem;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                border-top: 1px solid rgba(197, 160, 89, 0.1);
+            }
+            nav .nav-links.mobile-active {
+                left: 0;
+            }
+            .category-tabs {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+            .menu-controls {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .category-tabs {
+                grid-template-columns: 1fr;
+            }
+            .brand-logo .main-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header System -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <span class="main-title">SOCIETY</span>
+                <span class="sub-title">Bistro Beirut</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#menu-system">The Full Menu</a></li>
+                    <li><a href="#contact-footer">Location & Hours</a></li>
+                    <li><a href="#menu-system" class="cta-btn">Reservations</a></li>
+                </ul>
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle">☰</div>
+        </div>
+    </header>
+
+    <!-- Master Stage Display -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tagline">Welcome to Authentic Haute Culinary Art</div>
+            <h1 class="gold-gradient-text">Experience Authentic Lebanese Excellence</h1>
+            <a href="#menu-system" class="cta-btn" style="padding: 1.2rem 2.5rem; font-size: 0.9rem;">View Grand Menu</a>
+        </div>
+    </section>
+
+    <!-- Dynamic Menu Module Wrapper -->
+    <main class="menu-system-section" id="menu-system">
+        <div class="section-header">
+            <h2>The Culinary Compilation</h2>
+            <p>Every dish is crafted with heritage ingredients, showcasing culinary architecture native to the Levant region.</p>
+        </div>
+
+        <!-- System Controls Container -->
+        <div class="menu-controls">
+            <div class="search-wrapper">
+                <input type="text" id="menuSearch" class="search-input" placeholder="Search culinary compositions (e.g., Lamb, Hummus, Truffle)...">
+            </div>
+
+            <div class="category-tabs" id="categoryTabs">
+                <button class="tab-btn active" data-target="mezze">Appetizers (Mezze)</button>
+                <button class="tab-btn" data-target="mains">Main Courses</button>
+                <button class="tab-btn" data-target="seafood">Seafood Elite</button>
+                <button class="tab-btn" data-target="desserts">Confections</button>
+                <button class="tab-btn" data-target="beverages">Cellar & Elixirs</button>
+            </div>
+        </div>
+
+        <!-- Live Core Engine Output Frame -->
+        <div class="menu-display-container" id="menuDisplayContainer">
+            <div class="no-results" id="noResultsCard">No matching epicurean dishes found. Try altering your search terms.</div>
+
+            <!-- SECTION 1: MEZZE (15 Items Minimum) -->
+            <div class="menu-category-pool active-pool" id="mezze">
+                <h3 class="category-pool-title">Cold & Hot Mezze</h3>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Traditional Silky Hummus</span><span class="dish-price">$14.00</span></div>
+                        <p class="dish-description">Purée of dynamic chickpeas blended carefully with premium sesame tahini, local organic garlic, and pristine micro-filtered lemon juice.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Hummus Ras Asfour</span><span class="dish-price">$22.00</span></div>
+                        <p class="dish-description">Our signature traditional hummus crowned with tender pan-seared wagyu beef cubes and toasted pine nuts drizzled with brown butter.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Smoked Baba Ghanoush</span><span class="dish-price">$15.00</span></div>
+                        <p class="dish-description">Charcoal flame-roasted eggplants meticulously mashed with cold-pressed olive oil, fresh garlic, dynamic tahini, and ruby pomegranate jewels.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Classic Heirloom Tabbouleh</span><span class="dish-price">$16.00</span></div>
+                        <p class="dish-description">Finely hand-chopped Italian flat-leaf parsley combined with premium mint, red onions, vine-ripened tomatoes, and extra virgin olive oil reduction.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Artisanal Crispy Fattoush</span><span class="dish-price">$16.50</span></div>
+                        <p class="dish-description">Crispy garden purslane, crisp romaine, radish, heirloom tomatoes paired beautifully with sumac-infused fried pita chips and pomegranate molasses dressing.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Hand-Rolled Kibbeh Nayeh</span><span class="dish-price">$28.00</span></div>
+                        <p class="dish-description">Raw premium lamb tartare masterfully kneaded with fine bulgur wheat, fresh mountain mint, and signature house spices served chilled.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Golden Micro-Kibbeh Kras</span><span class="dish-price">$18.50</span></div>
+                        <p class="dish-description">Deep-fried premium beef shells stuffed with spiced minced meat, pine nuts, and hints of Lebanese seven-spice seasoning.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Truffle Akawi Sambousek</span><span class="dish-price">$19.00</span></div>
+                        <p class="dish-description">Lightly fried flaky pastry envelopes filled with local white Akawi cheese and shaved Italian black truffles.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Traditional Meat Sambousek</span><span class="dish-price">$17.50</span></div>
+                        <p class="dish-description">Crisp pastry pockets loaded with minced spiced premium lamb, sweet onions, and roasted pine nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Pan-Seared Halloumi Jewel</span><span class="dish-price">$18.00</span></div>
+                        <p class="dish-description">Thick slices of pristine native halloumi cheese pan-seared in butter, accented with fresh figs and wild organic honey drizzle.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Spicy Batata Harra</span><span class="dish-price">$14.00</span></div>
+                        <p class="dish-description">Crisp golden potato cubes tossed lightly with extra virgin olive oil, pungent garlic, fresh green coriander leaves, and red chili flakes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Gourmet Makanek Sausages</span><span class="dish-price">$21.00</span></div>
+                        <p class="dish-description">Spiced mini Lebanese beef sausages pan-glazed in tart pomegranate reduction with roasted pine nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Flame-Grilled Spicy Soujouk</span><span class="dish-price">$20.00</span></div>
+                        <p class="dish-description">Robust, spicy armenian beef sausages sautéed with sliced fresh tomatoes, garlic, and citrus accents.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Stuffed Vine Leaves (Warak Enab)</span><span class="dish-price">$17.00</span></div>
+                        <p class="dish-description">Tender early-harvest grape leaves tightly rolled with a savory mix of Mediterranean rice, herbs, and lemon-olive infusion.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Creamy Labneh with Garlic Confit</span><span class="dish-price">$13.50</span></div>
+                        <p class="dish-description">Thick strained artisanal goat yogurt topped with aromatic roasted garlic confit cloves and green wild thyme leaves.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: MAIN COURSES (20 Items Minimum) -->
+            <div class="menu-category-pool" id="mains">
+                <h3 class="category-pool-title">Main Courses</h3>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Grand Wagyu Beef Shawarma Plate</span><span class="dish-price">$42.00</span></div>
+                        <p class="dish-description">Premium cut wagyu beef strips slow-marinated in programmatic spices, served over charcoal bread with roasted tomatoes and premium tarator sauce.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Gourmet Chicken Taouk Sizzler</span><span class="dish-price">$34.00</span></div>
+                        <p class="dish-description">Skewers of dynamic free-range chicken breast cubes cured in garlic paste, white vinegar, and house yogurt marinade, beautifully grilled.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Premium Lamb Kafta Meshwi</span><span class="dish-price">$38.00</span></div>
+                        <p class="dish-description">Minced premium local lamb kneaded thoroughly with chopped sweet onions, Italian parsley, and our signature aromatic seven-spice blend.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">The Society Mixed Grill Tower</span><span class="dish-price">$58.00</span></div>
+                        <p class="dish-description">The ultimate combination featuring one skewer each of premium Lamb Shish Kebab, Chicken Taouk, and Lamb Kafta served over hand-stretched garlic flatbread.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Charcoal Roasted Lamb Chops</span><span class="dish-price">$49.50</span></div>
+                        <p class="dish-description">Four selected prime lamb chops delicately marinated with fresh rosemary, olive oil, and a kiss of sumac, grilled over natural oak wood embers.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Slow-Cooked Royal Lamb Shank Ouzi</span><span class="dish-price">$46.00</span></div>
+                        <p class="dish-description">24-hour slow-cooked melting lamb shank nested perfectly over an aromatic bed of spiced Oriental rice enriched with minced meat and exotic nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Wagyu Shish Kebab Filet</span><span class="dish-price">$52.00</span></div>
+                        <p class="dish-description">Exquisite cubes of center-cut Wagyu beef tenderloin skewers lightly brushed with sweet onion reductions and expertly charred.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Kafta Khashkhash Royal</span><span class="dish-price">$39.00</span></div>
+                        <p class="dish-description">Traditional spiced minced meat skewers grilled and served drowned inside a rich, thick pool of spicy fire-roasted tomato sauce and fresh garlic.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Baked Kibbeh Bil Sanieh</span><span class="dish-price">$32.00</span></div>
+                        <p class="dish-description">Layers of fine lean beef and bulgur shell filled intricately with seasoned minced meat, onions, and pine nuts baked until a golden crust emerges.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Free-Range Chicken Fatteh Elegant</span><span class="dish-price">$29.00</span></div>
+                        <p class="dish-description">Shredded poached organic chicken breast layered over baked crisp pita bread, warm whole chickpeas, smooth hot garlic yogurt, and brown butter pine nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Traditional Shish Barak Platter</span><span class="dish-price">$36.00</span></div>
+                        <p class="dish-description">House-made miniature dough dumplings stuffed with seasoned spiced beef meat, cooked inside a warm, luxurious reduction of fresh garlic-coriander yogurt sauce.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Slow-Braised Veal Cheeks Daoud Basha</span><span class="dish-price">$44.00</span></div>
+                        <p class="dish-description">Melting veal cheek meatballs braised slowly with pine nuts inside a tangy, sweet pomegranate and onion tomato glaze sauce.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Deconstructed Lamb Shawarma Platter</span><span class="dish-price">$41.00</span></div>
+                        <p class="dish-description">Finely shaved local lamb shoulder strips steeped in red wine vinegar and spices, completed with fresh turnip pickles and tarator emulsion.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Free-Range Baby Chicken Roasted</span><span class="dish-price">$37.50</span></div>
+                        <p class="dish-description">Whole deboned prime spring chicken marinated overnight with garlic oil and thyme, roasted until skin achieves crisp perfection.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Traditional Sheikh El Mahshi</span><span class="dish-price">$33.00</span></div>
+                        <p class="dish-description">Whole baby eggplants hollowed and packed snugly with spiced ground wagyu and sweet onions, baked gently in an herb-infused fresh tomato reduction.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Vegetarian Moussaka Elevate</span><span class="dish-price">$28.00</span></div>
+                        <p class="dish-description">A rich luxury stew of dynamic baked eggplants, sweet plump whole onions, garlic cloves, and soft chickpeas inside a rich tomato base.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Charred Lamb Ribs with Sumac Crust</span><span class="dish-price">$48.00</span></div>
+                        <p class="dish-description">Tender rack ribs finished with an aromatic dry crust of premium mountain sumac, wild thyme, and sea salt flakes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Aromatic Oriental Duck Confit</span><span class="dish-price">$45.00</span></div>
+                        <p class="dish-description">Crisp premium duck leg cooked slowly in spice oils, resting cleanly atop oriental wild rice and orange-blossom reduction.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Kafta Intabli Exclusive</span><span class="dish-price">$37.00</span></div>
+                        <p class="dish-description">A unique lean lamb skewer prepared with higher concentrations of bell pepper mash, minced red onions, and hot chili flakes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">The Society Wagyu Burger Levant</span><span class="dish-price">$35.00</span></div>
+                        <p class="dish-description">A grand wagyu beef patty mixed with kafta seasoning, layered with grilled halloumi cheese and a signature garlic-paste glaze on brioche buns.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SEAFOOD (10 Items Minimum) -->
+            <div class="menu-category-pool" id="seafood">
+                <h3 class="category-pool-title">Seafood Elite</h3>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Mediterranean Wild Sea Bass Sayadiyeh</span><span class="dish-price">$54.00</span></div>
+                        <p class="dish-description">A luxury presentation of pan-roasted fresh sea bass fillet layered elegantly over caramelized onion rice, finished with rich fish jus and toasted pine nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Jumbo Mediterranean Prawns</span><span class="dish-price">$49.00</span></div>
+                        <p class="dish-description">Four massive blue prawns char-grilled over natural coals, brushed with coriander oil, fresh lime, and sea salt granules.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Charred Whole Red Mullet (Sultan Ibrahim)</span><span class="dish-price">$46.00</span></div>
+                        <p class="dish-description">Fresh local red mullet pan-fried or charcoal-broiled to preference, matched with crispy house flatbread and authentic sesame tarator dip.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Octopus Tentacle Charred</span><span class="dish-price">$42.00</span></div>
+                        <p class="dish-description">Tenderized octopus arm grilled with citrus-herb vinaigrette, set over smooth spicy red pepper muhammara paste.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Pan-Seared Sea Scallops Samke Harra</span><span class="dish-price">$48.00</span></div>
+                        <p class="dish-description">Plump North Atlantic sea scallops pan-seared with golden color, swimming inside our famous spicy Tripoli pepper and walnut paste sauce.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Premium Local Black Cod Fillet</span><span class="dish-price">$56.00</span></div>
+                        <p class="dish-description">Rich buttery black cod baked gently with citrus, wild cumin seeds, and sliced fennel bulbs, drizzled with green herb oil.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Crisp Calamari rings Levant</span><span class="dish-price">$31.00</span></div>
+                        <p class="dish-description">Lightly dusted tender calamari rings flash-fried and tossed with fresh parsley, sea salt, and served alongside an exquisite garlic-lemon dip.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Seafood Tajine Imperial</span><span class="dish-price">$52.00</span></div>
+                        <p class="dish-description">A deep-dish compilation of blue prawns, scallops, white fish cubes baked with tahini reduction, chopped coriander, and raw walnuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Salt-Baked Mediterranean Sea Bream</span><span class="dish-price">$59.00</span></div>
+                        <p class="dish-description">Whole sea bream encased entirely within a solid rock salt dome with mountain herbs, cracked open tableside for utmost preservation of delicate juices.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Society Lobster Tail Meshwi</span><span class="dish-price">$68.00</span></div>
+                        <p class="dish-description">Succulent cold-water lobster tail split down the center and flame-charred with traditional clarified compound butter and hints of wild sumac.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: DESSERTS (12 Items Minimum) -->
+            <div class="menu-category-pool" id="desserts">
+                <h3 class="category-pool-title">Luxury Confections</h3>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Golden Royal Knafeh Nabulsieh</span><span class="dish-price">$18.00</span></div>
+                        <p class="dish-description">Warm cheese pastry sweet with spun kanafeh dough noodles, soaked completely with hot orange blossom simple syrup, crushed raw green pistachios.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">The Grand Baklava Selection</span><span class="dish-price">$16.50</span></div>
+                        <p class="dish-description">An elegant assortment of multi-layered crisp phyllo pastry diamonds loaded with rich walnuts, cashews, or pistachios and honey glazes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Rose Water Mahalabia Elegance</span><span class="dish-price">$14.00</span></div>
+                        <p class="dish-description">Silky sweet milk pudding subtly flavored with aromatic rose water extracts, decorated with silver leaf flakes and crushed almond dust.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Artisanal Pistachio Osmaliyeh</span><span class="dish-price">$19.00</span></div>
+                        <p class="dish-description">Two layers of incredibly crisp golden baked vermicelli nests binding a core of fresh artisanal thick clotted cream (Ashta).</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Gourmet Halva Parfait Crisp</span><span class="dish-price">$15.50</span></div>
+                        <p class="dish-description">Chilled sesame halva cream reduction accompanied by sweet caramelized sesame crisps and dark chocolate laces.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Fresh Ashta Clotted Cream with Figs</span><span class="dish-price">$17.50</span></div>
+                        <p class="dish-description">Pure unadulterated traditional clotted cream topped with wild black mission figs cooked slowly down to a jam texture.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Ghazal El Banat Velvet (Cotton Candy)</span><span class="dish-price">$16.00</span></div>
+                        <p class="dish-description">Intricate nests of authentic Lebanese masterfully spun sugar cotton candy wrapped entirely over vanilla bean mastic ice cream scoops.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Maamoul Artisan Selection</span><span class="dish-price">$15.00</span></div>
+                        <p class="dish-description">Traditional shortbread pastries individually pressed into wooden molds, stuffed with rich dates or sugary pistachio fillings.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Warm Awamat Golden Fritters</span><span class="dish-price">$13.00</span></div>
+                        <p class="dish-description">Crispy spherical sweet dough balls fried and tossed immediately while hot into sweet orange blossom honey pools.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Mastic & Saffron Bouza Ice Cream</span><span class="dish-price">$14.50</span></div>
+                        <p class="dish-description">Authentic hand-pounded stretchy Arabic ice cream intensely perfumed with wild mastic gum tears and precious Iranian saffron lines.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Meghli Rice Pudding Cup</span><span class="dish-price">$12.50</span></div>
+                        <p class="dish-description">Chilled spiced brown rice flour pudding infused with dynamic caraway seeds, wild cumin, crowned with a layer of blanched almonds and walnuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">The Society Chocolate Date Soufflé</span><span class="dish-price">$21.00</span></div>
+                        <p class="dish-description">A luxury dark chocolate molten lava cake incorporating local rich date purée cores, served with fresh ginger ice cream.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: BEVERAGES (15 Items Minimum) -->
+            <div class="menu-category-pool" id="beverages">
+                <h3 class="category-pool-title">Cellar, Spirits & Elixirs</h3>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Château Ksara Reserve Du Couvent</span><span class="dish-price">$18.00 / Glass</span></div>
+                        <p class="dish-description">The legendary Lebanese dry red wine displaying complex dark fruit layers, oaky finishes, and spice notes from the Bekaa Valley.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Château Musar Red Vintage</span><span class="dish-price">$145.00 / Bottle</span></div>
+                        <p class="dish-description">A world-renowned ultimate standard luxury vintage Lebanese red wine displaying unparalleled depth, leather tones, and dark berry notes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Château Kefraya Blanc de Blancs</span><span class="dish-price">$16.00 / Glass</span></div>
+                        <p class="dish-description">An elegant crisp white wine profile featuring notes of white peaches, honeyed almonds, and a clean mineral structural finish.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Premium Arak Brun (Traditional)</span><span class="dish-price">$15.00 / Pour</span></div>
+                        <p class="dish-description">The ultimate iconic triple-distilled Lebanese anise spirit served transparent and clouding to milky white when pure mountain spring water is appended.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Arak Ksarak Reserve Selection</span><span class="dish-price">$85.00 / Decanter</span></div>
+                        <p class="dish-description">Smooth premium selection arak aged in clay amphorae pots for years to yield a velvety smooth finish without harsh alcohol edges.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Traditional Cardamom Turkish Coffee</span><span class="dish-price">$7.00</span></div>
+                        <p class="dish-description">Finely ground roasted Arabic coffee beans brewed inside an authentic copper pot, strongly scented with green cardamom pods.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">White Coffee Café Blanc</span><span class="dish-price">$6.00</span></div>
+                        <p class="dish-description">A soothing zero-caffeine infusion of pure boiling mountain water and concentrated orange blossom hydrosol water liquid.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Premium Minted Jallab Cooler</span><span class="dish-price">$9.50</span></div>
+                        <p class="dish-description">Sweet molasses syrup produced from natural dates, grapes, and carob, smoked with incense aromas and topped with premium pine nuts.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Rose Petal Lemonade Refresh</span><span class="dish-price">$9.00</span></div>
+                        <p class="dish-description">Freshly squeezed lemons combined with wild organic cane sugar and hand-extracted pink rose petal essence liquids.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Fresh Squeezed Mediterranean Orange Juice</span><span class="dish-price">$8.50</span></div>
+                        <p class="dish-description">Sweet citrus juices extracted on order from locally cultivated organic oranges from southern Lebanese coastal valleys.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Cold Roasted Almond Milk Elixir</span><span class="dish-price">$10.00</span></div>
+                        <p class="dish-description">House-pressed sweet almond nut milk mixed gently with standard orange blossom water syrup, served over ice flakes.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Selection Wild Leaf Matte Tea</span><span class="dish-price">$8.00</span></div>
+                        <p class="dish-description">Traditional herbal hot tea infusion of dried yerba mate leaves served inside a traditional gourd with a metal bombilla pipe.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Pristine Sohat Natural Mineral Water</span><span class="dish-price">$7.50 / Large</span></div>
+                        <p class="dish-description">The standard high-purity natural still spring water bottled cleanly directly at high-altitude mountain springs of Lebanon.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Artisanal Ginger & Pomegranate Mocktail</span><span class="dish-price">$12.00</span></div>
+                        <p class="dish-description">Tart fresh pomegranate juice pressed, shaken with pungent fresh root ginger extract juice and carbonated water elements.</p>
+                    </div>
+                    <div class="menu-card">
+                        <div class="card-top"><span class="dish-name">Premium Crafted Tonic Seltzer</span><span class="dish-price">$6.50</span></div>
+                        <p class="dish-description">Selection of premium sparkling soft carbonated dynamic drinks and premium tonic options to cleanse the palate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Structural Footer & Contact Coordinates -->
+    <footer id="contact-footer">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; text-align: left; margin-bottom: 3rem;">
+            <div>
+                <h4 style="color: var(--accent-gold); margin-bottom: 1.2rem;">Our Coordinates</h4>
+                <p style="margin-bottom: 0.6rem;">Weygand Street, Luxury Sector</p>
+                <p style="margin-bottom: 0.6rem;">Downtown Beirut, Lebanon</p>
+                <p>Phone: +961 1 987 654</p>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-gold); margin-bottom: 1.2rem;">Operating Hours</h4>
+                <p style="margin-bottom: 0.6rem;">Monday – Sunday Continuous</p>
+                <p style="margin-bottom: 0.6rem;">12:00 PM – 11:00 PM</p>
+                <p>Dinner Service Starts at 6:00 PM</p>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-gold); margin-bottom: 1.2rem;">The Concierge Desk</h4>
+                <p style="margin-bottom: 1rem;">Reservations are highly recommended for evening seatings.</p>
+                <a href="#menu-system" class="cta-btn">Book Digital Table</a>
+            </div>
+        </div>
+        <p class="copyright-bar" style="color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem;">
+            &copy; 2026 Society Bistro Beirut. All Rights Reserved. Designed for premium luxury positioning.
+        </p>
+    </footer>
+
+    <!-- Interactive Execution Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Navigation System Logic ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('mobile-active');
+                menuToggle.innerHTML = navLinks.classList.contains('mobile-active') ? '✕' : '☰';
+            });
+
+            // Close mobile navigation immediately upon selection
+            document.querySelectorAll('#navLinks a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('mobile-active');
+                    menuToggle.innerHTML = '☰';
+                });
+            });
+
+
+            // --- Core Filter & Category Router Engine ---
+            const tabButtons = document.querySelectorAll('#categoryTabs .tab-btn');
+            const categoryPools = document.querySelectorAll('.menu-display-container .menu-category-pool');
+            const searchInput = document.getElementById('menuSearch');
+            const noResultsCard = document.getElementById('noResultsCard');
+
+            // Category Tab Router Switch
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Erase search input values gracefully to allow pure category view switching safely
+                    if(searchInput.value.trim() !== "") {
+                        searchInput.value = "";
+                        restoreCompleteMenus();
+                    }
+
+                    // Reset tabs
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Route targets
+                    const targetPoolId = button.getAttribute('data-target');
+                    categoryPools.forEach(pool => {
+                        if(pool.id === targetPoolId) {
+                            pool.classList.add('active-pool');
+                        } else {
+                            pool.classList.remove('active-pool');
+                        }
+                    });
+                });
+            });
+
+            // Live Search Engine Mechanics
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.toLowerCase().trim();
+                let matchCounter = 0;
+
+                if (query === "") {
+                    // Revert state gracefully back to selected tab display view
+                    restoreCompleteMenus();
+                    noResultsCard.style.display = 'none';
+                    return;
+                }
+
+                // If searching actively, dynamically open ALL pool containers to review data universally
+                categoryPools.forEach(pool => {
+                    pool.classList.add('active-pool');
+                    let poolMatches = 0;
+                    const cards = pool.querySelectorAll('.menu-card');
+
+                    cards.forEach(card => {
+                        const name = card.querySelector('.dish-name').textContent.toLowerCase();
+                        const desc = card.querySelector('.dish-description').textContent.toLowerCase();
+
+                        if (name.includes(query) || desc.includes(query)) {
+                            card.style.display = 'flex';
+                            poolMatches++;
+                            matchCounter++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Hide full category header block completely if that specific group yielded zero metrics
+                    if(poolMatches === 0) {
+                        pool.style.display = 'none';
+                    } else {
+                        pool.style.display = 'block';
+                    }
+                });
+
+                // Display fallback notification layout if total global matches equate to absolute zero
+                if(matchCounter === 0) {
+                    noResultsCard.style.display = 'block';
+                } else {
+                    noResultsCard.style.display = 'none';
+                }
+            });
+
+            function restoreCompleteMenus() {
+                const currentActiveTabTarget = document.querySelector('#categoryTabs .tab-btn.active').getAttribute('data-target');
+                
+                categoryPools.forEach(pool => {
+                    pool.style.display = ''; // Reset core inline display adjustments safely
+                    if(pool.id === currentActiveTabTarget) {
+                        pool.classList.add('active-pool');
+                    } else {
+                        pool.classList.remove('active-pool');
+                    }
+
+                    // Unhide card elements inside
+                    const cards = pool.querySelectorAll('.menu-card');
+                    cards.forEach(card => card.style.display = 'flex');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
